@@ -35,6 +35,7 @@ export { useClipboard } from '../app/composables/useClipboard';
 export { useJsonParser } from '../app/composables/useJsonParser';
 export { useJsonStats } from '../app/composables/useJsonStats';
 export { usePathFinder } from '../app/composables/usePathFinder';
+export { useTheme } from '../app/composables/useTheme';
 export { useToast } from '../app/composables/useToast';
 export { mapJsonError } from '../app/utils/errorMapper';
 export { sampleJson, sampleJsonString } from '../app/utils/sampleData';

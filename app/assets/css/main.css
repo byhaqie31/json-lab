@@ -21,6 +21,26 @@
   --font-sans: "Inter", sans-serif;
 }
 
+/* Light theme overrides */
+.light {
+  --color-bg-primary: oklch(0.97 0.005 250);
+  --color-bg-secondary: oklch(0.95 0.005 250);
+  --color-bg-input: oklch(1 0 0);
+  --color-border: oklch(0.85 0.01 250);
+  --color-accent: oklch(0.55 0.2 195);
+  --color-accent-muted: oklch(0.55 0.2 195 / 0.08);
+  --color-accent-hover: oklch(0.55 0.2 195 / 0.15);
+  --color-text-primary: oklch(0.15 0.02 250);
+  --color-text-secondary: oklch(0.4 0.01 250);
+  --color-text-muted: oklch(0.55 0.01 250);
+  --color-error: oklch(0.55 0.25 25);
+  --color-success: oklch(0.5 0.2 155);
+  --color-type-string: oklch(0.45 0.2 155);
+  --color-type-number: oklch(0.55 0.18 80);
+  --color-type-boolean: oklch(0.5 0.2 300);
+  --color-type-null: oklch(0.55 0.01 250);
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg-primary);

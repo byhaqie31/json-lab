@@ -1,10 +1,5 @@
 <script setup lang="ts">
-const isDark = ref(true)
-
-function toggleTheme() {
-  isDark.value = !isDark.value
-  // For now, dark only — light theme can be added later
-}
+const { isDark, toggle: toggleTheme } = useTheme()
 </script>
 
 <template>

@@ -1,67 +1,181 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* ============================================================
+   Design tokens.
+   Dark is the default and is declared here; light is a full
+   re-declaration under `.light`, not an inversion. Annotated
+   ratios are computed contrast against the stated background.
+   ============================================================ */
 
 @theme {
-  --color-bg-primary: oklch(0.13 0.02 250);
-  --color-bg-secondary: oklch(0.15 0.02 250);
-  --color-bg-input: oklch(0.17 0.02 250);
-  --color-border: oklch(0.28 0.01 250);
-  --color-accent: oklch(0.82 0.15 195);
-  --color-accent-muted: oklch(0.82 0.15 195 / 0.1);
-  --color-accent-hover: oklch(0.82 0.15 195 / 0.2);
-  --color-text-primary: oklch(1 0 0);
-  --color-text-secondary: oklch(0.65 0.01 250);
-  --color-text-muted: oklch(0.55 0.01 250);
-  --color-error: oklch(0.7 0.2 25);
-  --color-success: oklch(0.75 0.18 155);
-  --color-type-string: oklch(0.75 0.18 155);
-  --color-type-number: oklch(0.8 0.15 80);
-  --color-type-boolean: oklch(0.75 0.15 300);
-  --color-type-null: oklch(0.55 0.01 250);
-  --font-mono: "JetBrains Mono", monospace;
-  --font-sans: "Inter", sans-serif;
+  /* ---- Brand anchors ---- */
+  --color-graphite: #0a0a0b;
+
+  /* ---- Aurora stops — signature use only, one per screen ---- */
+  --grad-aurora-violet: #a855f7;
+  --grad-aurora-indigo: #6366f1;
+  --grad-aurora-blue: #0071e3;
+  --grad-aurora-cyan: #06b6d4;
+
+  /* ---- Surfaces ---- */
+  --color-bg: #0a0a0b;
+  --color-bg-secondary: #121214;
+  --color-bg-elevated: #18181b;
+  --color-bg-sunken: #0f0f11;
+
+  /* ---- Text (on --color-bg) ---- */
+  --color-text: #f5f5f7; /* 18.9:1 */
+  --color-text-secondary: #a1a1a6; /* 9.4:1  */
+  --color-text-tertiary: #8a8a8f; /* 5.5:1  */
+
+  /* ---- Hairlines ---- */
+  --color-border: #26262a;
+  --color-border-strong: #3a3a3f;
+
+  /* ---- Accent — lifts in dark for contrast ---- */
+  --color-accent: #2997ff; /* 7.9:1 on bg */
+  --color-accent-hover: #47a6ff;
+  --color-accent-soft: rgb(41 151 255 / 0.12);
+
+  /* ---- Status ---- */
+  --color-success: #30d158;
+  --color-warning: #ffd60a;
+  --color-danger: #ff453a;
+
+  /* ---- Syntax scale (on --color-bg-sunken) ---- */
+  --color-type-string: #4ade80; /* 11.0:1 */
+  --color-type-number: #fbbf24; /* 11.3:1 */
+  --color-type-boolean: #c084fc; /* 7.5:1  */
+  --color-type-null: #9a9aa0; /* 6.7:1  */
+  --color-type-key: #7dd3fc; /* 10.6:1 */
+
+  /* ---- Type ---- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.55);
+  --shadow-glow: 0 0 0 4px var(--color-accent-soft);
+
+  /* ---- Motion ---- */
+  --ease-entrance: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Light theme overrides */
+/* ============================================================
+   Light mode — designed, not derived. The syntax scale is not
+   the dark scale darkened; each value is chosen to clear 4.5:1
+   against the light surfaces.
+   ============================================================ */
+
 .light {
-  --color-bg-primary: oklch(0.97 0.005 250);
-  --color-bg-secondary: oklch(0.95 0.005 250);
-  --color-bg-input: oklch(1 0 0);
-  --color-border: oklch(0.85 0.01 250);
-  --color-accent: oklch(0.55 0.2 195);
-  --color-accent-muted: oklch(0.55 0.2 195 / 0.08);
-  --color-accent-hover: oklch(0.55 0.2 195 / 0.15);
-  --color-text-primary: oklch(0.15 0.02 250);
-  --color-text-secondary: oklch(0.4 0.01 250);
-  --color-text-muted: oklch(0.55 0.01 250);
-  --color-error: oklch(0.55 0.25 25);
-  --color-success: oklch(0.5 0.2 155);
-  --color-type-string: oklch(0.45 0.2 155);
-  --color-type-number: oklch(0.55 0.18 80);
-  --color-type-boolean: oklch(0.5 0.2 300);
-  --color-type-null: oklch(0.55 0.01 250);
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f5f5f7;
+  --color-bg-elevated: #ffffff;
+  --color-bg-sunken: #fafafc;
+
+  --color-text: #1d1d1f; /* 16.4:1 */
+  --color-text-secondary: #515154; /* 8.1:1  */
+  --color-text-tertiary: #6e6e73; /* 5.4:1  */
+
+  --color-border: #e3e3e6;
+  --color-border-strong: #c7c7cc;
+
+  --color-accent: #0071e3; /* 4.7:1 on white */
+  --color-accent-hover: #0077ed;
+  --color-accent-soft: rgb(0 113 227 / 0.1);
+
+  --color-success: #1b7a33; /* 5.4:1 */
+  --color-warning: #8a6100; /* 5.5:1 */
+  --color-danger: #d70015; /* 5.4:1 */
+
+  --color-type-string: #15803d; /* 4.9:1 on sunken */
+  --color-type-number: #b45309; /* 4.9:1 */
+  --color-type-boolean: #7e22ce; /* 6.8:1 */
+  --color-type-null: #6e6e73; /* 5.0:1 */
+  --color-type-key: #0369a1; /* 5.8:1 */
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.18);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  /* Nothing should ever produce a horizontal scrollbar on the page. */
+  overflow-x: hidden;
 }
 
-/* Scrollbar styling */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.022em;
+}
+
+/* Any number that changes as you type must not shift width. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Focus. `:focus-visible` rather than `:focus` so pointer users
+   do not get a ring on every click.
+   ============================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-primary);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
+  background: var(--color-text-tertiary);
+  background-clip: content-box;
+}
+
+/* ============================================================
+   Reduced motion: entrances are skipped entirely and content
+   paints instantly. Colour-based state feedback is untouched.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

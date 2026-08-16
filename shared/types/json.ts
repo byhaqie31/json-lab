@@ -42,3 +42,5 @@ export interface ToastMessage {
 }
 
 export type IndentOption = '2' | '3' | '4' | 'tab'
+
+export type OutputTab = 'formatted' | 'tree' | 'minified' | 'convert'

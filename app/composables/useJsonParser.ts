@@ -1,16 +1,18 @@
 import type { ValidationResult, IndentOption, JsonValue } from '~~/shared/types/json'
 import { mapJsonError } from '~/utils/errorMapper'
+import { stripJsonComments } from '~/utils/stripJsonComments'
 
 export function useJsonParser() {
   function parse(input: string): { data: JsonValue | null; error: ValidationResult | null } {
     if (!input.trim()) {
       return { data: null, error: null }
     }
+    const cleaned = stripJsonComments(input)
     try {
-      const data = JSON.parse(input)
+      const data = JSON.parse(cleaned)
       return { data, error: null }
     } catch (e) {
-      const mapped = mapJsonError(e, input)
+      const mapped = mapJsonError(e, cleaned)
       return {
         data: null,
         error: {
@@ -28,11 +30,12 @@ export function useJsonParser() {
     if (!input.trim()) {
       return { valid: true }
     }
+    const cleaned = stripJsonComments(input)
     try {
-      JSON.parse(input)
+      JSON.parse(cleaned)
       return { valid: true }
     } catch (e) {
-      const mapped = mapJsonError(e, input)
+      const mapped = mapJsonError(e, cleaned)
       return {
         valid: false,
         error: mapped.message,

@@ -8,7 +8,7 @@ function positionToLineCol(input: string, position: number): { line: number; col
   const lines = input.substring(0, position).split('\n')
   return {
     line: lines.length,
-    column: lines[lines.length - 1].length + 1,
+    column: (lines[lines.length - 1]?.length ?? 0) + 1,
   }
 }
 
@@ -17,22 +17,20 @@ export function mapJsonError(error: unknown, input: string): MappedError {
 
   // Extract position from standard JSON.parse errors
   // Formats: "at position X", "at line X column Y"
-  let position = -1
   let line = 1
   let column = 1
 
   const posMatch = raw.match(/at position (\d+)/)
-  if (posMatch) {
-    position = parseInt(posMatch[1], 10)
-    const lc = positionToLineCol(input, position)
+  if (posMatch?.[1]) {
+    const lc = positionToLineCol(input, Number.parseInt(posMatch[1], 10))
     line = lc.line
     column = lc.column
   }
 
   const lineColMatch = raw.match(/line (\d+) column (\d+)/)
-  if (lineColMatch) {
-    line = parseInt(lineColMatch[1], 10)
-    column = parseInt(lineColMatch[2], 10)
+  if (lineColMatch?.[1] && lineColMatch[2]) {
+    line = Number.parseInt(lineColMatch[1], 10)
+    column = Number.parseInt(lineColMatch[2], 10)
   }
 
   // Map to friendly messages

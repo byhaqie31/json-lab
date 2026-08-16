@@ -7,21 +7,24 @@ export default defineNuxtConfig({
 
   ssr: false,
 
-  modules: ['@nuxt/fonts'],
+  modules: ['@nuxt/fonts', '@nuxt/eslint'],
+
+  // Components are organised by scope (editor/ viewer/ shell/ ui/).
+  // pathPrefix: false keeps the filename as the component name, so
+  // `viewer/TreeView.vue` stays <TreeView>, not <ViewerTreeView>.
+  components: [{ path: '~/components', pathPrefix: false }],
 
   fonts: {
     families: [
-      { name: 'JetBrains Mono', provider: 'google' },
-      { name: 'Inter', provider: 'google' },
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600] },
     ],
   },
 
   css: ['~/assets/css/main.css'],
 
   vite: {
-    plugins: [
-      import('@tailwindcss/vite').then((m) => m.default()),
-    ],
+    plugins: [import('@tailwindcss/vite').then((m) => m.default())],
   },
 
   app: {
@@ -33,7 +36,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            '100% client-side JSON beautifier, validator, tree viewer, and path finder. Zero tracking, zero ads.',
+            '100% client-side JSON beautifier, validator, tree viewer, YAML converter, and path finder. Zero tracking, zero ads.',
         },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
